@@ -1,0 +1,11 @@
+description = "Navigate Firefox to a URL and take a snapshot"
+prompt = """
+Please navigate Firefox to the following URL and take a snapshot for interaction:
+URL: {{args}}
+
+Steps:
+1. Call navigate_page with the URL.
+2. Wait for the page to load completely.
+3. Call take_snapshot to establish element UID mappings.
+4. Display the resulting snapshot.
+"""

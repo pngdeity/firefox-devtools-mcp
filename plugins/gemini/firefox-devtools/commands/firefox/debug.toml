@@ -1,0 +1,10 @@
+description = "Show console errors and failed network requests"
+prompt = """
+Please show debugging information from the current page.
+Argument: {{args}}
+
+Behavior:
+- If "{{args}}" is "console", list only console errors (level="error").
+- If "{{args}}" is "network", list only failed network requests (statusMin=400).
+- If "{{args}}" is "all" or no argument is provided, show both console errors and failed network requests.
+"""

@@ -1,0 +1,9 @@
+description = "Take a screenshot of the current page or element"
+prompt = """
+Please capture a screenshot.
+Argument (UID): {{args}}
+
+Behavior:
+- If "{{args}}" is empty, take a screenshot of the entire page using screenshot_page.
+- If "{{args}}" is provided, take a screenshot of that specific element using screenshot_by_uid.
+"""
