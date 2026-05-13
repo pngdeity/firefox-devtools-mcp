@@ -1,0 +1,28 @@
+name: Check APM boundary
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  no-apm-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Block APM source files in PR diff
+        run: |
+          BLOCKED="apm.yml apm.lock.yaml .apm/"
+          FAIL=0
+          for f in $BLOCKED; do
+            if git diff --name-only "origin/main...HEAD" | grep -q "^$f"; then
+              echo "::error::APM source file '$f' must not be included in upstream PRs"
+              FAIL=1
+            fi
+          done
+          if [ "$FAIL" -eq 1 ]; then
+            echo "::error::Create a clean branch off main and cherry-pick only code changes."
+            exit 1
+          fi
+          echo "No APM source files in PR diff — boundary clean."

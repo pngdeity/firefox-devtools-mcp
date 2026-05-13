@@ -171,3 +171,18 @@ docker-compose.override.yml
 # Test snapshots
 snapshot-*.txt
 temp/
+
+# APM dependencies
+apm_modules/
+
+# APM generated files
+.agents/
+.opencode/
+.github/instructions/
+.github/prompts/
+.github/agents/
+.github/hooks/
+.github/copilot-instructions.md
+AGENTS.md
+GEMINI.md
+plugins/gemini/
