@@ -1,0 +1,38 @@
+#!/bin/sh
+# Block APM source files from being pushed to upstream remotes.
+# Only the apm branch should carry apm.yml, apm.lock.yaml, and .apm/.
+remote="$1"
+url="$2"
+
+case "$url" in
+  *mozilla*|*juliandescottes*|*julian*descottes*)
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+
+blocked="apm.yml apm.lock.yaml"
+
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$local_sha" = "0000000000000000000000000000000000000000" ]; then
+    continue
+  fi
+  changed=$(git diff --name-only "$remote_sha" "$local_sha" 2>/dev/null)
+  for file in $blocked; do
+    if echo "$changed" | grep -q "^$file$"; then
+      echo "[!] BLOCKED: '$file' in push to upstream remote ($remote / $url)"
+      echo "    APM source files must not be upstreamed."
+      echo "    Create a clean branch off main and cherry-pick only code changes."
+      exit 1
+    fi
+  done
+  # Block any file under .apm/
+  if echo "$changed" | grep -q '^.apm/'; then
+    echo "[!] BLOCKED: .apm/ files in push to upstream remote ($remote / $url)"
+    echo "    APM source files must not be upstreamed."
+    exit 1
+  fi
+done
+
+exit 0
